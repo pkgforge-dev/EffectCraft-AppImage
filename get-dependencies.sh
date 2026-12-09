@@ -26,7 +26,7 @@ echo "---------------------------------------------------------------"
 git clone https://github.com/storytold/effectcraft.git ./effectcraft && (
 	cd ./effectcraft
 
-	TAG=$(git tag --sort=-v:refname | grep -vi 'rc\|alpha\|beta' | head -1)
+	TAG=$(git tag --sort=-v:refname | grep -vi 'rc\|alpha\|beta\|nightly' | head -1)
 	git checkout "$TAG"
 	echo "${TAG#v}" > ~/version
 
