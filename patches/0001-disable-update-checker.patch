@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/updates_ui.rs b/crates/ui-egui/src/updates_ui.rs
-index bb8187f..6eaa67e 100644
+index 5042503..2652782 100644
 --- a/crates/ui-egui/src/updates_ui.rs
 +++ b/crates/ui-egui/src/updates_ui.rs
-@@ -39,22 +39,13 @@ impl Default for Runtime {
+@@ -42,8 +42,8 @@ impl Default for Runtime {
  impl EffectcraftApp {
      /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
      #[cfg(not(target_arch = "wasm32"))]
@@ -13,7 +13,17 @@ index bb8187f..6eaa67e 100644
      }
  }
  
+@@ -67,23 +67,8 @@ pub(crate) fn restart_to_update(rt: &mut Runtime, ctx: &egui::Context, clean: bo
+     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+ }
+ 
 -pub(crate) fn check(app: &mut EffectcraftApp) {
+-    // A Nightly session is replaced by ArtCraft Launcher, never by the stable release feed: a
+-    // "restart to update" there would install stable over the nightly build.
+-    if !crate::channel::stable_services_allowed() {
+-        app.ui.status = "Updates come with the ArtCraft Launcher's Nightly channel.".into();
+-        return;
+-    }
 -    #[cfg(not(target_arch = "wasm32"))]
 -    {
 -        app.updates_rt.check_requested = true;
